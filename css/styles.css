@@ -1,0 +1,646 @@
+/* ==== LAYOUT GLOBAL ==== */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+
+
+
+}
+
+
+.wrapper {
+  min-height: calc(100vh - 200px);
+  padding-bottom: 20px;
+}
+
+
+
+/* === NAVBAR PRINCIPAL CLARA Y MODERNA === */
+
+/* Botón hamburguesa - Versión mejorada */
+.navbar-toggler {
+  z-index: 999;
+  position: relative;
+  border: none;
+  background-color: transparent;
+  outline: none;
+}
+
+.navbar-toggler-icon {
+  background-image: none; /* Quitamos el icono por defecto de Bootstrap */
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background-color: #000; /* Color de las líneas */
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background-color: #000;
+  position: absolute;
+  left: 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-toggler-icon::before {
+  top: -8px;
+}
+
+.navbar-toggler-icon::after {
+  top: 8px;
+}
+
+/* Hover y foco */
+.navbar-toggler:hover .navbar-toggler-icon,
+.navbar-toggler:focus .navbar-toggler-icon,
+.navbar-toggler:hover .navbar-toggler-icon::before,
+.navbar-toggler:hover .navbar-toggler-icon::after {
+  background-color: #f7542b; /* Color de hover (naranja corporativo) */
+}
+
+/* Cuando está abierto (opcional animación de X) */
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+  background-color: transparent;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+  transform: rotate(-45deg);
+  top: 0;
+}
+
+
+.custom-navbar {
+  background-color: #f5f5f5;
+  padding: 1rem 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  font-family: 'Poppins', sans-serif;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #000;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  height: 40px;
+  margin-right: 10px;
+}
+
+.navbar-nav .nav-link {
+  color: #000;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-right: 1.5rem;
+  position: relative;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: #f7542b;
+}
+
+/* === BOTÓN HÁBLANOS === */
+.btn-gradient {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: rgb(255, 255, 255);
+  font-weight: 700;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #dd2476, #ff512f);
+}
+
+/* === MEGA MENÚ CLARO EN COLUMNAS === */
+.mega-menu-container {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #f2f2f2;
+  padding: 2rem 0;
+  border-top: 2px solid #f7542b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+}
+
+.mega-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+}
+
+.submenu {
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu-title {
+  color: #111;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.submenu-item {
+  color: #f7542b;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 14px;
+}
+
+.submenu-item::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #f7542b;
+  font-weight: bold;
+}
+
+.submenu-item:hover {
+  color: #000;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 991.98px) {
+  .mega-menu-container {
+    position: static;
+    padding: 1.5rem;
+    box-shadow: none;
+  }
+
+  .mega-menu-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .navbar-nav {
+    margin-top: 1rem;
+  }
+
+  .btn-gradient {
+    margin-top: 1rem;
+  }
+}
+
+
+
+
+/* === HERO HEADER RESPONSIVE CON LETRAS GRANDES === */
+.hero-header {
+  min-height: 100svh; /* ocupa siempre toda la pantalla */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Vídeo de fondo */
+.hero-header .bg-video {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Capa oscura */
+.hero-header .video-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+/* Contenido */
+.hero-header .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Título (más grande) */
+.hero-header .hero-title {
+  font-size: clamp(3rem, 10vw, 7rem); /* antes era 2–5rem */
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 1.2rem;
+  line-height: 1.05;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Subtítulo (más grande también) */
+.hero-header .hero-subtitle {
+  font-size: clamp(1.5rem, 6vw, 3rem); /* antes era 1.1–2rem */
+  font-weight: 600;
+  color: #f1f1f1;
+  margin-bottom: 0;
+}
+
+/* Palabra cambiante */
+.changing-word {
+  font-weight: 800;
+  color: #f7542b;
+  display: inline-block;
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* === PRESENTACIÓN JOAISOFT === */
+.presentacion-joaisoft {
+  background: #ffffff;
+  padding: 4rem 0;
+  font-family: 'Poppins', sans-serif;
+
+}
+
+.presentacion-joaisoft p {
+  text-align: justify;
+}
+
+.presentacion-joaisoft .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.presentacion-texto {
+  flex: 1 1 50%;
+  max-width: 600px;
+}
+
+.presentacion-texto .titulo-principal {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.presentacion-texto .subtitulo {
+  font-size: 1.2rem;
+  color: #555;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.presentacion-texto p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.presentacion-texto .enfasis {
+  font-weight: 700;
+  color: #000;
+  margin-top: 1rem;
+}
+
+/* === BOTÓN CTA === */
+.presentacion-texto .btn-gradient {
+  display: inline-block;
+  margin-top: 2rem;
+  background: linear-gradient(to right, #ff512f, #dd2476);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.presentacion-texto .btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(221, 36, 118, 0.3);
+}
+
+/* === IMAGEN DERECHA === */
+.presentacion-imagen {
+  flex: 1 1 40%;
+  display: flex;
+  justify-content: center;
+}
+
+.presentacion-imagen img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 1.5rem;
+  object-fit: cover;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .presentacion-joaisoft .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .presentacion-texto {
+    max-width: 100%;
+  }
+
+  .presentacion-imagen img {
+    max-width: 100%;
+    margin-top: 2rem;
+  }
+}
+
+
+
+
+
+
+/*Formulario de contacto*/
+.contacto-joaisoft {
+  background-color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.titulo-contacto {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.descripcion-contacto {
+  font-size: 1rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  background-color: #f9f9f9;
+  transition: border 0.3s ease;
+}
+
+.formulario-contacto input:focus,
+.formulario-contacto textarea:focus {
+  border-color: #f7542b;
+  outline: none;
+  background-color: #fff;
+}
+
+.btn-gradient {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: transform 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 576px) {
+
+  .formulario-contacto input,
+  .formulario-contacto textarea {
+    font-size: 0.9rem;
+    padding: 10px 14px;
+  }
+
+  .btn-gradient {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+}
+
+.desarrollo-web h2,
+.desarrollo-web h4 {
+  color: #222;
+}
+
+.desarrollo-web ul {
+  padding-left: 0;
+}
+
+.desarrollo-web li {
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+}
+
+.desarrollo-web .btn-gradient {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: white;
+  border-radius: 40px;
+  transition: 0.3s ease;
+}
+
+.desarrollo-web .btn-gradient:hover {
+  background: linear-gradient(90deg, #dd2476, #ff512f);
+  transform: scale(1.05);
+}
+
+/* Responsive mejora espaciado en columnas */
+@media (max-width: 768px) {
+  .desarrollo-web .row>div {
+    margin-bottom: 2rem;
+  }
+}
+
+/* ===== Footer estilo secciones + franja inferior con iconos, logo y onda ===== */
+
+.footer-toools{
+  /* PALETA POR DEFECTO (tipo imagen) */
+  --bg:#010806;           /* verde principal del bloque grande */
+  --fg:#0b0b0b;           /* texto oscuro sobre verde */
+  --muted:#ffffff;        /* texto secundario */
+  --link:#ffffff;         /* enlaces en listas */
+  --icon:#0b0b0b;         /* iconos fila inferior */
+  --chip-bg: rgba(255,255,255,.25);
+  --brand-size:56px;      /* tamaño del logo del centro */
+
+  background:var(--bg);
+  color:var(--fg);
+  position:relative;
+  overflow:hidden;
+  padding: 56px 0 0;
+}
+
+/* === Tema alternativo: NEGRO + AMARILLO ===
+   Usa: <footer class="footer-toools theme-joai-yellow"> */
+.footer-toools.theme-joai-yellow{
+  --bg:#0b0b0b;           /* fondo negro */
+  --fg:#df0000;           /* texto claro */
+  --muted:#cfcfcf;
+  --link:#ffd400;         /* amarillo enlaces */
+  --icon:#0b0b0b;         /* iconos sobre fondo claro */
+  --chip-bg: rgba(255,255,255,.08);
+}
+
+/* Contenedor y grid superior */
+.footer-toools .footer-wrap{ position:relative; z-index:2; }
+.footer-toools .footer-grid{ padding-bottom: 40px; }
+
+/* Marca y textos de la columna 1 */
+.footer-toools .footer-logo{ height:40px; width:auto; }
+.footer-toools .footer-brand-text{
+  font-weight:800; letter-spacing:.5px; color:var(--fg);
+}
+.footer-toools .footer-text{ color:var(--muted); margin:10px 0 0; }
+
+/* Cabeceras de columnas */
+.footer-toools .fg-head{
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:10px;
+  color:var(--fg);
+}
+
+/* Listas de links */
+.footer-toools .fg-list{ list-style:none; padding:0; margin:0; }
+.footer-toools .fg-list li{ margin: 8px 0; }
+.footer-toools .fg-list a{
+  color:var(--link); text-decoration:none;
+  border-bottom:1px solid transparent;
+  transition: all .18s ease;
+}
+.footer-toools .fg-list a:hover{
+  border-bottom-color: var(--link);
+  transform: translateX(2px);
+}
+
+/* Chips/badges (si algún día añades sellos) */
+.footer-toools .footer-badges{ display:flex; flex-direction:column; gap:14px; }
+.footer-toools .badge-card{
+  display:flex; align-items:center; gap:12px;
+  background: var(--chip-bg);
+  border-radius:12px; padding:10px 12px;
+  backdrop-filter: blur(2px);
+}
+.footer-toools .badge-circle{
+  width:42px; height:42px; border-radius:50%;
+  display:grid; place-items:center;
+  background:#fff; color:#16a085; font-weight:800;
+}
+.footer-toools.theme-joai-yellow .badge-circle{
+  background:#ffd400; color:#000;
+}
+.footer-toools .badge-title{ font-weight:800; line-height:1; }
+.footer-toools .badge-sub{ font-size:.9rem; opacity:.85; }
+
+/* Franja inferior */
+.footer-toools .footer-bottom{
+  text-align:center;
+  padding: 28px 0 56px; /* espacio antes de la onda */
+}
+
+/* Fila de iconos sociales (centrada) */
+.footer-toools .social-row{
+  display:flex; align-items:center; justify-content:center;
+  gap:18px; margin-bottom:18px;
+}
+.footer-toools .social-row a{
+  width:40px; height:40px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--icon); background:#e1c006;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+.footer-toools.theme-joai-yellow .social-row a{
+  background:#ffd400; color:#000;
+}
+.footer-toools .social-row a:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+  opacity:.95;
+}
+
+/* Logo centrado */
+.footer-toools .brand-center img{
+  height: var(--brand-size); width:auto;
+  display:inline-block;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,.15));
+}
+
+/* Copy */
+.footer-toools .copy{
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Onda inferior */
+.footer-toools .footer-wave{
+  position:absolute; left:0; right:0; bottom:0; z-index:1;
+  height:140px;
+}
+.footer-toools .footer-wave svg{ display:block; width:100%; height:100%; }
+.footer-toools .footer-wave path{ fill:#0d70e9; }
+
+/* Botón idioma flotante */
+.footer-toools .lang-btn{
+  position:absolute; left:16px; bottom:16px; z-index:3;
+  width:44px; height:44px; border-radius:50%;
+  border:none; background:#000; color:#fff;
+  display:grid; place-items:center;
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+  cursor:pointer;
+  transition: transform .18s ease, opacity .18s ease;
+}
+.footer-toools .lang-btn:hover{ transform: translateY(-2px); opacity:.95; }
+.footer-toools.theme-joai-yellow .lang-btn{ background:#ffd400; color:#000; }
+
+/* Responsive */
+@media (max-width: 768px){
+  .footer-toools .footer-bottom{ padding: 24px 0 64px; }
+  .footer-toools{ --brand-size:48px; }
+}
+
+
